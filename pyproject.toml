@@ -30,7 +30,7 @@ dynamic = [ "version" ]
 dependencies = [
     "beartype>=0.23.0",
     "click>=8.5",
-    "pytest>=8",
+    "pytest>=8.4",
     "typing-extensions>=4.4",
 ]
 optional-dependencies.yaml = [ "pyyaml==6.0.4" ]
