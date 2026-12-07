@@ -49,6 +49,7 @@ dev = [
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3; python_version>='3.12'",
     "doccmd==2026.9.16.1; python_version>='3.11'",
+    "import-linter==2.15",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1; python_version>='3.11'",
@@ -298,3 +299,18 @@ whitelines = 1
 private_only = true
 per_file_enforcement."src/pytest_partition_check/_core.py" = "none"
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "pytest_partition_check"
+
+[[tool.importlinter.contracts]]
+id = "entry-points-and-core"
+name = "The CLI and pytest plugin are independent entry points above the partition checker"
+type = "layers"
+layers = [
+    "cli | plugin",
+    "_core",
+]
+containers = [
+    "pytest_partition_check",
+]
