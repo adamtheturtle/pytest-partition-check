@@ -1,5 +1,7 @@
 """Tests for the pytest plugin and console script."""
 
+from textwrap import dedent
+
 import pytest
 
 
@@ -224,10 +226,14 @@ def test_plugin_ini_extra_args_use_shell_splitting(
     )
     _ = pytester.makeini(
         source=(
-            "[pytest]\n"
-            "markers =\n"
-            "    needs_marker: needs marker\n"
-            'partition_extra_args = -m "not needs_marker"\n'
+            dedent(
+                text="""\
+                [pytest]
+                markers =
+                    needs_marker: needs marker
+                partition_extra_args = -m \"not needs_marker\"
+            """
+            )
         )
     )
     result = pytester.runpytest(
