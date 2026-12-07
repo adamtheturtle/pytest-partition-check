@@ -94,7 +94,7 @@ class _CollectionRecorder:
         self.collection_finished = False
 
     @pytest.hookimpl(trylast=True)
-    def pytest_collection_finish(self, session: pytest.Session) -> None:
+    def pytest_collection_finish(self, session: pytest.Session, /) -> None:
         """Record final node IDs after collection modification hooks
         run.
         """

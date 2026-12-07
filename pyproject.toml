@@ -297,12 +297,3 @@ whitelines = 1
 private_only = true
 per_file_enforcement."src/pytest_partition_check/_core.py" = "none"
 per_file_enforcement."tests/**" = "all"
-
-[tool.strict_kwargs]
-# Existing callable contracts retained during the KW003 rollout.
-ignore_definitions = [
-    "src.pytest_partition_check._core._CollectionRecorder.pytest_collection_finish",
-    "src.pytest_partition_check.plugin.pytest_addoption",
-    "src.pytest_partition_check.plugin.pytest_sessionfinish",
-    "src.pytest_partition_check.plugin.pytest_terminal_summary",
-]

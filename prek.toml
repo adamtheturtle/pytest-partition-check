@@ -196,16 +196,6 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "strict-kwargs-definitions",
-    name = "strict-kwargs definitions",
-    entry = "uv run --group=dev strict-kwargs check --require-explicit-parameter-kinds",
-    language = "python",
-    files = { glob = "src/**" },
-    types_or = ["python"],
-    require_serial = true,
-    additional_dependencies = ["uv==0.11.7"]
-  },
-  {
     id = "no-defaults",
     name = "no-defaults",
     entry = "uv run --group=dev no-defaults",

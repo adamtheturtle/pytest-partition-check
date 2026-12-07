@@ -20,7 +20,7 @@ from pytest_partition_check import (
 
 
 @beartype
-def pytest_addoption(parser: pytest.Parser) -> None:
+def pytest_addoption(parser: pytest.Parser, /) -> None:
     """Register command-line and configuration options."""
     group = parser.getgroup(name="partition-check")
     group.addoption(
@@ -142,7 +142,7 @@ def _extra_args(*, config: pytest.Config) -> tuple[str, ...]:
 
 @beartype
 def pytest_sessionfinish(
-    session: pytest.Session, exitstatus: int | pytest.ExitCode
+    session: pytest.Session, exitstatus: int | pytest.ExitCode, /
 ) -> None:
     """Check the configured partition after the outer session finishes."""
     options: Mapping[str, object] = vars(session.config.option)
@@ -179,7 +179,7 @@ _PARTITION_ERROR = pytest.StashKey[BaseException]()
 
 @beartype
 def pytest_terminal_summary(
-    terminalreporter: TerminalReporter, exitstatus: int
+    terminalreporter: TerminalReporter, exitstatus: int, /
 ) -> None:
     """Show a partition failure in the terminal summary."""
     del exitstatus
