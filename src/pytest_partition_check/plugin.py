@@ -8,7 +8,9 @@ from pathlib import Path
 from typing import TypeGuard
 
 import pytest
-from _pytest.terminal import TerminalReporter
+
+# Pytest 8.0 exposes the terminal hook's reporter type here.
+from _pytest.terminal import TerminalReporter  # pylint: disable=import-private-name
 from beartype import beartype
 
 from pytest_partition_check import (
