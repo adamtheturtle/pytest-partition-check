@@ -17,7 +17,7 @@ jobs:
       matrix:
         python-version: ['3.11', '3.14']
         platform: [ubuntu-latest, windows-latest]
-        hook-stage: [pre-commit, pre-push, manual]
+        group: [lint-pre-commit, lint-pre-push, lint-manual]
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v7
@@ -31,7 +31,7 @@ jobs:
           prek-version: 0.4.14
           extra-args: >-
             --all-files
-            --hook-stage ${{ matrix.hook-stage }}
+            --group ${{ matrix.group }}
             --verbose
         env:
           UV_NO_CACHE: '1'
