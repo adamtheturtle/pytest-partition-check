@@ -10,6 +10,8 @@ from typing import TypeGuard
 import pytest
 
 # Pytest 8.0 exposes the terminal hook's reporter type here.
+# Pylint skips annotations on positional-only parameters.
+# https://github.com/pylint-dev/pylint/issues/11939
 from _pytest.terminal import TerminalReporter  # pylint: disable=import-private-name
 from beartype import beartype
 
