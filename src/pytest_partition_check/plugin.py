@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import TypeGuard
 
 import pytest
-from _pytest.terminal import TerminalReporter
 from beartype import beartype
 
 from pytest_partition_check import (
@@ -171,7 +170,7 @@ _PARTITION_ERROR = pytest.StashKey[BaseException]()
 
 @beartype
 def pytest_terminal_summary(
-    terminalreporter: TerminalReporter, exitstatus: int
+    terminalreporter: pytest.TerminalReporter, exitstatus: int
 ) -> None:
     """Show a partition failure in the terminal summary."""
     del exitstatus
