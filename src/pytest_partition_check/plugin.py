@@ -8,11 +8,6 @@ from pathlib import Path
 from typing import TypeGuard
 
 import pytest
-
-# Pytest 8.0 exposes the terminal hook's reporter type here.
-# Pylint skips annotations on positional-only parameters.
-# https://github.com/pylint-dev/pylint/issues/11939
-from _pytest.terminal import TerminalReporter  # pylint: disable=import-private-name
 from beartype import beartype
 
 from pytest_partition_check import (
@@ -175,7 +170,7 @@ _PARTITION_ERROR = pytest.StashKey[BaseException]()
 
 @beartype
 def pytest_terminal_summary(
-    terminalreporter: TerminalReporter, exitstatus: int, /
+    terminalreporter: pytest.TerminalReporter, exitstatus: int, /
 ) -> None:
     """Show a partition failure in the terminal summary."""
     del exitstatus
