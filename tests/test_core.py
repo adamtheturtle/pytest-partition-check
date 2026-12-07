@@ -227,11 +227,11 @@ def test_duplicate_patterns_rejected(*, pytester: pytest.Pytester) -> None:
 
 
 def test_collect_node_ids_rootdir_defaults_to_cwd(
-    *, pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch
+    *, pytester: pytest.Pytester
 ) -> None:
     """Omitting rootdir collects from the current working directory."""
     root = _suite(pytester=pytester)
-    monkeypatch.chdir(path=root)
+    assert Path.cwd() == root
     assert collect_node_ids(pattern="test_alpha.py", rootdir=None) == {
         "test_alpha.py::test_one",
         "test_alpha.py::test_two",
