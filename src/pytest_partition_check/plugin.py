@@ -72,16 +72,16 @@ def _is_iterable(value: object, /) -> TypeGuard[Iterable[object]]:
     return isinstance(value, Iterable)
 
 
-def _repeatable_option(*, config: pytest.Config, name: str) -> tuple[str, ...]:
+def _repeatable_option(*, config: pytest.Config, name: str) -> list[str]:
     """Read the ordered values of a repeatable option."""
     value: object = config.getoption(name=name)
     if _is_iterable(value):
-        return tuple(str(object=item) for item in value)
-    return ()
+        return [str(object=item) for item in value]
+    return []
 
 
 @beartype
-def _patterns(*, config: pytest.Config) -> tuple[str, ...]:
+def _patterns(*, config: pytest.Config) -> list[str]:
     """Return patterns configured on the command line or in a file."""
     direct = _repeatable_option(config=config, name="check_partition")
     cli_path_value: object = config.getoption(name="partition_patterns_path")
@@ -99,45 +99,37 @@ def _patterns(*, config: pytest.Config) -> tuple[str, ...]:
     if not path.is_file():
         message = f"Patterns file not found: {path}"
         raise FileNotFoundError(message)
-    file_patterns = tuple(
+    file_patterns = [
         line.strip()
         for line in path.read_text(encoding="utf-8").splitlines()
         if line.strip() != "" and not line.lstrip().startswith("#")
-    )
-    return (*direct, *file_patterns)
+    ]
+    return [*direct, *file_patterns]
 
 
 @beartype
-def _disable_plugins(*, config: pytest.Config) -> tuple[str, ...]:
+def _disable_plugins(*, config: pytest.Config) -> list[str]:
     """Return plugins to disable during nested collection."""
     cli_value = _repeatable_option(
         config=config, name="partition_disable_plugin"
     )
     ini_value: object = config.getini(name="partition_disable_plugins")
-    ini_plugins = tuple(
+    ini_plugins = [
         part.strip()
         for part in str(object=ini_value).split(sep=",")
         if part.strip() != ""
-    )
-    return (
-        *cli_value,
-        *ini_plugins,
-    )
+    ]
+    return [*cli_value, *ini_plugins]
 
 
 @beartype
-def _extra_args(*, config: pytest.Config) -> tuple[str, ...]:
+def _extra_args(*, config: pytest.Config) -> list[str]:
     """Return extra args for nested collection."""
     cli_value = _repeatable_option(config=config, name="partition_extra_arg")
     ini_option: object = config.getini(name="partition_extra_args")
     ini_value = str(object=ini_option)
-    ini_args = (
-        tuple(shlex.split(s=str(object=ini_value))) if ini_value != "" else ()
-    )
-    return (
-        *cli_value,
-        *ini_args,
-    )
+    ini_args = shlex.split(s=ini_value) if ini_value != "" else []
+    return [*cli_value, *ini_args]
 
 
 @beartype
