@@ -57,6 +57,7 @@ dev = [
     "no-defaults==2026.9.1; python_version>='3.11'",
     "no-tuple-returns==2026.12.7; python_version>='3.11'",
     "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0; python_version>='3.11'",
     "pydocstyle==6.3",
     "pylint[spelling]==4.1.5",
@@ -172,6 +173,16 @@ MASTER.unsafe-load-any-extension = false
 SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
+
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
@@ -321,3 +332,10 @@ select = [ "ALL" ]
 # Local stubs mirror third-party signatures.
 extend_exclude = [ "/typings/" ]
 force_exclude = true
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]
