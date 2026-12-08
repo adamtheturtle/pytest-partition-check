@@ -314,6 +314,7 @@ per_file_enforcement."tests/**" = "all"
 
 [tool.importlinter]
 root_package = "pytest_partition_check"
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 id = "entry-points-and-core"
@@ -325,6 +326,21 @@ layers = [
 ]
 containers = [
     "pytest_partition_check",
+]
+
+[[tool.importlinter.contracts]]
+id = "entry-point-free-core"
+name = "The public partition checker stays independent of CLI and plugin integration"
+type = "forbidden"
+as_packages = false
+source_modules = [
+    "pytest_partition_check",
+    "pytest_partition_check._core",
+]
+forbidden_modules = [
+    "pytest_partition_check.cli",
+    "pytest_partition_check.plugin",
+    "click",
 ]
 
 [tool.strict_kwargs]
