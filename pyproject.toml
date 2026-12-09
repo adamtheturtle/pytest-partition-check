@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "pytest-partition-check"
 description = "Verify that pytest node-ID patterns partition a test suite."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [ "ci", "partition", "pytest", "sharding", "testing" ]
 license = "MIT"
 authors = [ { name = "Adam Dangoor", email = "adamdangoor@gmail.com" } ]
