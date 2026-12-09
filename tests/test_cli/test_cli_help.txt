@@ -1,0 +1,13 @@
+Usage: pytest-check-partition [OPTIONS] [PATTERNS]...
+
+  Run the partition check and exit non-zero when it fails.
+
+Options:
+  --version                       Show the version and exit.
+  --partition-patterns-path PATH
+  --patterns-stdin                Read one partition pattern per line from
+                                  standard input.
+  --rootdir PATH
+  -p, --disable-plugin TEXT
+  --extra-arg TEXT
+  --help                          Show this message and exit.

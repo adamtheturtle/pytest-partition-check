@@ -6,6 +6,7 @@ from textwrap import dedent
 
 import pytest
 from click.testing import CliRunner
+from pytest_regressions.file_regression import FileRegressionFixture
 
 from pytest_partition_check import PartitionError
 from pytest_partition_check.cli import main
@@ -180,6 +181,17 @@ def test_cli_nested_pytest_error(*, runner: CliRunner, tmp_path: Path) -> None:
     ]
     result = runner.invoke(cli=main, args=args)
     assert result.exit_code == 1
+
+
+def test_cli_help(
+    *, runner: CliRunner, file_regression: FileRegressionFixture
+) -> None:
+    """Compare the standalone command's help with its checked-in snapshot."""
+    result = runner.invoke(
+        cli=main, args=["--help"], catch_exceptions=False, terminal_width=80
+    )
+    assert result.exit_code == 0, result.output
+    file_regression.check(contents=result.output)
 
 
 def test_cli_version(*, runner: CliRunner) -> None:
