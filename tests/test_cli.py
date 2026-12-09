@@ -186,7 +186,7 @@ def test_cli_nested_pytest_error(*, runner: CliRunner, tmp_path: Path) -> None:
 def test_cli_help(
     *, runner: CliRunner, file_regression: FileRegressionFixture
 ) -> None:
-    """Compare the standalone command's help with its checked-in snapshot."""
+    """Compare the CLI help with its checked-in snapshot."""
     result = runner.invoke(
         cli=main, args=["--help"], catch_exceptions=False, terminal_width=80
     )
