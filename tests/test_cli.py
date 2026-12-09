@@ -1,11 +1,10 @@
 """Tests for the standalone command-line interface."""
 
-import subprocess
-import sys
 from importlib.metadata import version
 from pathlib import Path
 from textwrap import dedent
 
+import pytest
 from click.testing import CliRunner
 
 from pytest_partition_check import PartitionError
@@ -193,29 +192,26 @@ def test_cli_version(*, runner: CliRunner) -> None:
     )
 
 
-def test_cli_relative_patterns_path_uses_rootdir(*, tmp_path: Path) -> None:
+def test_cli_relative_patterns_path_uses_rootdir(
+    *, pytester: pytest.Pytester, runner: CliRunner
+) -> None:
     """Relative patterns paths resolve against --rootdir."""
+    root = pytester.path / "project"
+    root.mkdir()
     filename = "test_cli_rel_patterns_sample.py"
-    _write_suite(root=tmp_path, filename=filename)
-    _ = (tmp_path / "patterns").write_text(
-        data=filename + "\n", encoding="utf-8"
-    )
-    result = subprocess.run(  # noqa: S603 - fixed test command
+    _write_suite(root=root, filename=filename)
+    _ = (root / "patterns").write_text(data=filename + "\n", encoding="utf-8")
+
+    result = runner.invoke(
+        cli=main,
         args=[
-            sys.executable,
-            "-c",
-            "from pytest_partition_check.cli import main; main()",
             "--rootdir",
-            str(object=tmp_path),
+            str(object=root),
             "--partition-patterns-path",
             "patterns",
         ],
-        cwd=tmp_path.parent,
-        check=False,
-        capture_output=True,
-        text=True,
     )
-    assert result.returncode == 0, result.stderr
+    assert result.exit_code == 0, result.output
 
 
 def test_cli_stdin_and_positional_patterns(
