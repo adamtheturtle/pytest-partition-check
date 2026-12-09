@@ -56,6 +56,7 @@ dev = [
     "mypy-strict-kwargs==2026.10.19; python_version>='3.11'",
     "no-defaults==2026.9.1; python_version>='3.11'",
     "no-tuple-returns==2026.12.7; python_version>='3.11'",
+    "patch-linter==1.0.0; python_version>='3.11'",
     "prek==0.6.0",
     "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0; python_version>='3.11'",

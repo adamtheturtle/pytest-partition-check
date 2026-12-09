@@ -193,20 +193,20 @@ def test_cli_version(*, runner: CliRunner) -> None:
 
 
 def test_cli_relative_patterns_path_uses_rootdir(
-    *, monkeypatch: pytest.MonkeyPatch, runner: CliRunner, tmp_path: Path
+    *, pytester: pytest.Pytester, runner: CliRunner
 ) -> None:
     """Relative patterns paths resolve against --rootdir."""
+    root = pytester.path / "project"
+    root.mkdir()
     filename = "test_cli_rel_patterns_sample.py"
-    _write_suite(root=tmp_path, filename=filename)
-    _ = (tmp_path / "patterns").write_text(
-        data=filename + "\n", encoding="utf-8"
-    )
-    monkeypatch.chdir(path=tmp_path / "..")
+    _write_suite(root=root, filename=filename)
+    _ = (root / "patterns").write_text(data=filename + "\n", encoding="utf-8")
+
     result = runner.invoke(
         cli=main,
         args=[
             "--rootdir",
-            str(object=tmp_path),
+            str(object=root),
             "--partition-patterns-path",
             "patterns",
         ],
