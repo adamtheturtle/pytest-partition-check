@@ -4,6 +4,7 @@ import subprocess
 import sys
 from importlib.metadata import version
 from pathlib import Path
+from textwrap import dedent
 
 from click.testing import CliRunner
 
@@ -164,8 +165,12 @@ def test_cli_nested_pytest_error(*, runner: CliRunner, tmp_path: Path) -> None:
     _write_suite(root=tmp_path, filename=filename)
     _ = (tmp_path / "conftest.py").write_text(
         data=(
-            "def pytest_collection(session):\n"
-            '    raise RuntimeError("broken collection")\n'
+            dedent(
+                text="""\
+                def pytest_collection(session):
+                    raise RuntimeError(\"broken collection\")
+            """
+            )
         ),
         encoding="utf-8",
     )

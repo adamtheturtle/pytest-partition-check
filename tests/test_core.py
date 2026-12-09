@@ -1,6 +1,7 @@
 """Tests for the functional API."""
 
 from pathlib import Path
+from textwrap import dedent
 
 import pytest
 
@@ -67,14 +68,14 @@ def test_all_partition_problems(*, pytester: pytest.Pytester) -> None:
         }
     }
     assert error.uncollected == {"test_beta.py::test_three"}
-    assert (
-        str(object=error)
-        == """Patterns that matched no tests:
-  test_alpha.py::test_missing
-Tests collected by more than one pattern:
-  test_alpha.py::test_one: test_alpha.py, test_alpha.py::test_one
-Tests in the full suite that no pattern collects:
-  test_beta.py::test_three"""
+    assert str(object=error) == dedent(
+        text="""\
+            Patterns that matched no tests:
+              test_alpha.py::test_missing
+            Tests collected by more than one pattern:
+              test_alpha.py::test_one: test_alpha.py, test_alpha.py::test_one
+            Tests in the full suite that no pattern collects:
+              test_beta.py::test_three"""
     )
 
 

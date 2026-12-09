@@ -17,21 +17,21 @@ jobs:
       matrix:
         python-version: ['3.11', '3.14']
         platform: [ubuntu-latest, windows-latest]
-        hook-stage: [pre-commit, pre-push, manual]
+        group: [lint-pre-commit, lint-pre-push, lint-manual]
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.1
+        uses: astral-sh/setup-uv@v10.4.2
       - name: Lint
         uses: j178/prek-action@v3.1.2
         with:
           prek-version: 0.4.14
           extra-args: >-
             --all-files
-            --hook-stage ${{ matrix.hook-stage }}
+            --group ${{ matrix.group }}
             --verbose
         env:
           UV_NO_CACHE: '1'

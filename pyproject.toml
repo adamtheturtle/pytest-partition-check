@@ -30,7 +30,7 @@ dynamic = [ "version" ]
 dependencies = [
     "beartype>=0.23.0",
     "click>=8.5",
-    "pytest>=8",
+    "pytest>=8.4",
     "typing-extensions>=4.4",
 ]
 optional-dependencies.yaml = [ "pyyaml==6.0.4" ]
@@ -49,20 +49,23 @@ dev = [
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3; python_version>='3.12'",
     "doccmd==2026.9.16.1; python_version>='3.11'",
+    "import-linter==2.15",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1; python_version>='3.11'",
     "mypy-strict-kwargs==2026.10.19; python_version>='3.11'",
     "no-defaults==2026.9.1; python_version>='3.11'",
+    "no-tuple-returns==2026.12.7; python_version>='3.11'",
     "patch-linter==1.0.0; python_version>='3.11'",
     "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0; python_version>='3.11'",
     "pydocstyle==6.3",
     "pylint[spelling]==4.1.5",
     "pylint-per-file-ignores==3.2.1",
     "pyproject-fmt==2.30.2",
     "pyprojroot==0.3.0",
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.2",
     "pyright==1.1.414",
     "pyroma==5.0.1",
     "pytest==9.2.0",
@@ -73,14 +76,15 @@ dev = [
     "shfmt-py==4.2.0",
     "snapper-fmt==0.11.10",
     "sphinx-lint==1.0.2",
-    "strict-kwargs==2026.10.9; python_version>='3.11'",
+    "strict-kwargs==2026.12.7.post4; python_version>='3.11'",
     "towncrier==26.9.0",
-    "ty==1.0.0",
+    "ty==1.2.0",
     "vale==3.29.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
     "zizmor==1.30.1",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [ "check-wheel-contents==0.6.3", "towncrier==26.9.0" ]
 
 [tool.setuptools]
@@ -170,6 +174,16 @@ MASTER.unsafe-load-any-extension = false
 SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
+
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
@@ -299,3 +313,47 @@ whitelines = 1
 private_only = true
 per_file_enforcement."src/pytest_partition_check/_core.py" = "none"
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "pytest_partition_check"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "entry-points-and-core"
+name = "The CLI and pytest plugin are independent entry points above the partition checker"
+type = "layers"
+layers = [
+    "cli | plugin",
+    "_core",
+]
+containers = [
+    "pytest_partition_check",
+]
+
+[[tool.importlinter.contracts]]
+id = "entry-point-free-core"
+name = "The public partition checker stays independent of CLI and plugin integration"
+type = "forbidden"
+as_packages = false
+source_modules = [
+    "pytest_partition_check",
+    "pytest_partition_check._core",
+]
+forbidden_modules = [
+    "pytest_partition_check.cli",
+    "pytest_partition_check.plugin",
+    "click",
+]
+
+[tool.strict_kwargs]
+select = [ "ALL" ]
+# Local stubs mirror third-party signatures.
+extend_exclude = [ "/typings/" ]
+force_exclude = true
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]

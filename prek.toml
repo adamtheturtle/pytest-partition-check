@@ -13,7 +13,8 @@ repo = "meta"
 hooks = [
   {
     id = "check-useless-excludes",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   }
 ]
 
@@ -21,32 +22,33 @@ hooks = [
 repo = "https://github.com/pre-commit/pre-commit-hooks"
 rev = "v6.0.0"
 hooks = [
-  { id = "check-added-large-files" },
-  { id = "check-case-conflict" },
+  { id = "check-added-large-files", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "check-case-conflict", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
   { id = "check-executables-have-shebangs" },
-  { id = "check-merge-conflict" },
-  { id = "check-shebang-scripts-are-executable" },
+  { id = "check-merge-conflict", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "check-shebang-scripts-are-executable", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
   { id = "check-symlinks" },
-  { id = "check-json" },
-  { id = "check-toml" },
-  { id = "check-vcs-permalinks" },
-  { id = "check-yaml" },
-  { id = "end-of-file-fixer" },
+  { id = "check-json", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "check-toml", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "check-vcs-permalinks", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "check-yaml", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "end-of-file-fixer", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
   {
     id = "file-contents-sorter",
-    files = { glob = "**/spelling_private_dict.txt" }
+    files = { glob = "**/spelling_private_dict.txt" },
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
-  { id = "trailing-whitespace" }
+  { id = "trailing-whitespace", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] }
 ]
 
 [[repos]]
 repo = "https://github.com/pre-commit/pygrep-hooks"
 rev = "v1.10.0"
 hooks = [
-  { id = "rst-directive-colons" },
-  { id = "rst-inline-touching-normal" },
-  { id = "text-unicode-replacement-char" },
-  { id = "rst-backticks" }
+  { id = "rst-directive-colons", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "rst-inline-touching-normal", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "text-unicode-replacement-char", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] },
+  { id = "rst-backticks", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"] }
 ]
 
 [[repos]]
@@ -61,6 +63,7 @@ hooks = [
     types = ["python"],
     files = { glob = ["tests/**/*.py", "conftest.py"] },
     stages = ["pre-commit"],
+    groups = ["lint-pre-commit"],
   },
   {
     id = "actionlint",
@@ -69,7 +72,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     types_or = ["yaml"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "pydocstringformatter",
@@ -77,7 +81,8 @@ hooks = [
     entry = "uv run --group=dev pydocstringformatter",
     language = "python",
     types_or = ["python"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "mypy",
@@ -90,7 +95,8 @@ hooks = [
       "toml"
     ],
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "check-manifest",
@@ -99,7 +105,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "pyright",
@@ -108,7 +115,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "pyright-verifytypes",
@@ -117,7 +125,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "pyrefly",
@@ -126,7 +135,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "pyrefly-coverage",
@@ -135,7 +145,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "ty",
@@ -144,7 +155,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["pre-push"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "vulture",
@@ -153,7 +165,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     types_or = ["python"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "pyroma",
@@ -161,7 +174,8 @@ hooks = [
     entry = "uv run --group=dev -m pyroma --min 10 .",
     language = "python",
     pass_filenames = false,
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "deptry",
@@ -169,7 +183,8 @@ hooks = [
     entry = "uv run --group=dev -m deptry src/",
     language = "python",
     pass_filenames = false,
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "pylint",
@@ -178,7 +193,18 @@ hooks = [
     language = "python",
     pass_filenames = false,
     stages = ["manual"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-manual"]
+  },
+  {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"],
   },
   {
     id = "ruff-check-fix",
@@ -186,7 +212,8 @@ hooks = [
     entry = "uv run --group=dev -m ruff check --fix",
     language = "python",
     types_or = ["python"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "ruff-format-fix",
@@ -194,7 +221,8 @@ hooks = [
     entry = "uv run --group=dev -m ruff format",
     language = "python",
     types_or = ["python"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "strict-kwargs-fix",
@@ -203,7 +231,8 @@ hooks = [
     language = "python",
     types_or = ["python"],
     require_serial = true,
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "no-defaults",
@@ -212,7 +241,8 @@ hooks = [
     language = "python",
     types_or = ["python"],
     require_serial = true,
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "vale-sync",
@@ -221,7 +251,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     files = { glob = ["**/*.{rst,md}", ".vale.ini"] },
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "snapper",
@@ -234,7 +265,8 @@ hooks = [
     ],
     require_serial = true,
     additional_dependencies = ["uv==0.11.7"],
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "vale",
@@ -246,7 +278,8 @@ hooks = [
       "markdown"
     ],
     require_serial = true,
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "doc8",
@@ -254,21 +287,24 @@ hooks = [
     entry = "uv run --group=dev -m doc8",
     language = "python",
     types_or = ["rst"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "interrogate",
     name = "interrogate",
     entry = "uv run --group=dev -m interrogate",
     language = "python",
-    types_or = ["python"]
+    types_or = ["python"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "pyproject-fmt-fix",
     name = "pyproject-fmt",
     entry = "uv run --group=dev pyproject-fmt",
     language = "python",
-    files = { glob = "**/pyproject.toml" }
+    files = { glob = "**/pyproject.toml" },
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "yamlfix",
@@ -276,7 +312,8 @@ hooks = [
     entry = "uv run --group=dev yamlfix",
     language = "python",
     types_or = ["yaml"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "zizmor",
@@ -285,7 +322,8 @@ hooks = [
     language = "python",
     pass_filenames = false,
     types_or = ["yaml"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   },
   {
     id = "sphinx-lint",
@@ -293,6 +331,70 @@ hooks = [
     entry = "uv run --group=dev sphinx-lint --enable=all --disable=line-too-long",
     language = "python",
     types_or = ["rst"],
-    additional_dependencies = ["uv==0.11.7"]
+    additional_dependencies = ["uv==0.11.7"],
+    groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   }
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "no-tuple-returns",
+    name = "no-tuple-returns",
+    entry = "uv run --group=dev no-tuple-returns",
+    language = "python",
+    additional_dependencies = ["uv==0.11.7"],
+    files = { glob = ["src/**", "tests/**"] },
+    types_or = ["python", "pyi"],
+    stages = ["pre-commit"],
+    require_serial = true,
+  },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "import-linter",
+    name = "Import Linter",
+    entry = "uv run --locked --group=dev lint-imports --no-cache",
+    language = "system",
+    pass_filenames = false,
+    always_run = true,
+    stages = ["pre-push"],
+    groups = ["lint-pre-push"]
+  }
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "pydoclint",
+    name = "Check Python docstrings",
+    entry = "uv run --group=dev pydoclint src tests",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml", "tests/**"] },
+    groups = ["lint-pre-commit"],
+  },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "fixit",
+    name = "Check Python code with Fixit",
+    entry = "uv run --project .github/fixit --locked --isolated fixit lint src tests",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**", "tests/**"] },
+    groups = ["lint-pre-commit"],
+  },
 ]
