@@ -6,10 +6,9 @@
 from collections.abc import Callable, Iterable
 from os import PathLike
 from pathlib import Path
-from typing import TypeAlias
 
-_PathType: TypeAlias = PathLike[str] | str
-_CriterionType: TypeAlias = (
+type _PathType = PathLike[str] | str
+type _CriterionType = (
     Callable[[_PathType], bool]
     | Callable[[Path], bool]
     | _PathType

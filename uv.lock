@@ -1594,7 +1594,6 @@ dependencies = [
     { name = "beartype" },
     { name = "click" },
     { name = "pytest" },
-    { name = "typing-extensions" },
 ]
 
 [package.optional-dependencies]
@@ -1662,7 +1661,6 @@ requires-dist = [
     { name = "click", specifier = ">=8.5" },
     { name = "pytest", specifier = ">=8.4" },
     { name = "pyyaml", marker = "extra == 'yaml'", specifier = "==6.0.4" },
-    { name = "typing-extensions", specifier = ">=4.4" },
 ]
 provides-extras = ["yaml"]
 
