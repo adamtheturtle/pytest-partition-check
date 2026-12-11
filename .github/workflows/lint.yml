@@ -15,7 +15,7 @@ jobs:
   build:
     strategy:
       matrix:
-        python-version: ['3.11', '3.14']
+        python-version: ['3.14']
         platform: [ubuntu-latest, windows-latest]
         group: [lint-pre-commit, lint-pre-push, lint-manual]
     runs-on: ${{ matrix.platform }}
