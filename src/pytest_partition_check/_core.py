@@ -7,11 +7,10 @@ import threading
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import Protocol, override, runtime_checkable
 
 import pytest
 from beartype import beartype
-from typing_extensions import override
 
 _COLLECTION_MUTATING_PLUGINS = (
     "split",
