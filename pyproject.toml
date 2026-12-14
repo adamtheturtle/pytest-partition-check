@@ -45,7 +45,7 @@ dev = [
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
-    "import-linter==2.15",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
