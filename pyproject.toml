@@ -59,7 +59,7 @@ dev = [
     "pydocstyle==6.3",
     "pylint[spelling]==4.2.0",
     "pylint-per-file-ignores==4.0.0",
-    "pyproject-fmt==2.31.4",
+    "pyproject-fmt==2.31.5",
     "pyprojroot==0.3.0",
     "pyrefly==1.5.3",
     "pyright==1.1.414",
