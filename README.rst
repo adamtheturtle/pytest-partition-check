@@ -1,7 +1,8 @@
 pytest-partition-check
 ======================
 
-``pytest-partition-check`` verifies that a human-maintained set of pytest node-ID patterns forms a true partition: every pattern selects at least one test, and every test belongs to exactly one pattern.
+``pytest-partition-check`` checks how your patterns partition tests by pytest node ID.
+Every pattern must select at least one test, and every test must belong to exactly one pattern.
 
 Why
 ---
